@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    width:90%;
+    max-width:350px;
+}
+
+h2{
+    color:#e6005c;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#cc0044;
+}
+
+#greeting{
+    margin-top:15px;
+    padding:10px;
+    display:none;
+    background:#ffe6eb;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.kiss{
+    position:fixed;
+    font-size:24px;
+    animation: floatUp 2s linear forwards;
+}
+
+@keyframes floatUp{
+    from{ transform:translateY(0); opacity:1;}
+    to{ transform:translateY(-150px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>💖 Valentine Special 💖</h2>
+
+    <input type="text" id="nameInput" placeholder="Enter Your Name">
+
+    <button onclick="createGreeting()">Click Your Name 💌</button>
+    <button onclick="playMusic()">Play Music 🎵</button>
+    <button onclick="sendKisses()">Moti Love for you </button>
+
+    <div id="greeting"></div>
+</div>
+
+<!-- Free Romantic Instrumental -->
+<audio id="music" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function createGreeting(){
+    let name = document.getElementById("nameInput").value;
+
+    if(name.trim() === ""){
+        alert("Please enter your name ❤️");
+        return;
+    }
+
+    let message = "Dear " + name + ", ❤️<br><br>Happy Valentine's Day 💖<br><br>From Moti 💘";
+
+    let greetingDiv = document.getElementById("greeting");
+    greetingDiv.innerHTML = message;
+    greetingDiv.style.display = "block";
+}
+
+function playMusic(){
+    let music = document.getElementById("music");
+    music.paused ? music.play() : music.pause();
+}
+
+function sendKisses(){
+    for(let i=0;i<10;i++){
+        let kiss = document.createElement("div");
+        kiss.className="kiss";
+        kiss.innerHTML="❤️";
+        kiss.style.left=Math.random()*100+"vw";
+        kiss.style.top=Math.random()*100+"vh";
+        document.body.appendChild(kiss);
+
+        setTimeout(()=>kiss.remove(),2000);
+    }
+}
+
+</script>
+
+</body>
+</html>
